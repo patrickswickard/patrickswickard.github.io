@@ -1,5 +1,5 @@
 // Data files, one record per line:
-// shows  [date, "HH:MM", time as printed, venue, place, bill, [[name, start, end]...], cost, status, post, label as printed]
+// shows  [date, "HH:MM", time as printed, venue, place, bill, [[name, start, end]...], cost, status, post, label as printed, note]
 // names  [name, slug, 1 = recurring event, [similar names]]   venues [name, slug]   places [venue, address, lat, lon]
 {
 const $ = id => document.getElementById(id), panel = $('panel');
@@ -38,7 +38,7 @@ function where(i, link = true) {
   return n + (s[4] >= 0 && P[s[4]][1] !== v[0] ? ', ' + esc(P[s[4]][1]) : s[4] < 0 ? ', address not listed' : '');
 }
 const show = (i, me, venue) => { const s = S[i], cost = s[7].replace(/^\$(?=[$A-Za-z])/, '');
-  return `<article class="show${s[8] ? ' off' : ''}" data-i="${i}"><span class="t">${esc(s[2] || 'No time')}</span><div><p class="bill">${s[8] ? `<span class="tag">${STATUS[s[8]]}</span>` : ''}${bill(i, me)}</p><p class="at">${venue ? esc(s[10] || '') : where(i)}${cost ? `${venue && !s[10] ? '' : ' · '}${esc(/^free$/i.test(cost) ? 'Free' : cost)}` : ''}${s[9] >= 0 ? ` · <a href="${esc(U[s[9]])}" target="_blank" rel="noopener">listing</a>` : ''}</p></div></article>`; };
+  return `<article class="show${s[8] ? ' off' : ''}" data-i="${i}"><span class="t">${esc(s[2] || 'No time')}</span><div><p class="bill">${s[8] ? `<span class="tag">${STATUS[s[8]]}</span>` : ''}${s[11] ? `<span class="tag">${esc(s[11])}</span>` : ''}${bill(i, me)}</p><p class="at">${venue ? esc(s[10] || '') : where(i)}${cost ? `${venue && !s[10] ? '' : ' · '}${esc(/^free$/i.test(cost) ? 'Free' : cost)}` : ''}${s[9] >= 0 ? ` · <a href="${esc(U[s[9]])}" target="_blank" rel="noopener">listing</a>` : ''}</p></div></article>`; };
 
 // A long list is drawn a slice at a time.
 function listing(el, list, o = {}) {
